@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpiceStack | TableTurn</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="project.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="#">
+        <span class="brand-mark">✦</span>
+        <span>SpiceStack<small>TABLETURN</small></span>
+    </a>
+
+    <nav>
+        <button class="nav-btn active" data-view="book">Book a Table</button>
+        <button class="nav-btn" data-view="menu">Menu & Pre-order</button>
+        <button class="nav-btn" data-view="tracker">My Reservation</button>
+        <button class="nav-btn" data-view="kitchen">Kitchen Display</button>
+        <button class="nav-btn" data-view="analytics">Analytics</button>
+    </nav>
+
+    <div class="top-status">● Service Online</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div>
+        <p class="eyebrow">GOOD FOOD. ZERO WAIT.</p>
+
+        <h1>Your table,<br>
+        <em>ready when you are.</em></h1>
+
+        <p class="hero-copy">
+            Reserve your seat, pre-order your favourites,
+            and let our kitchen prepare for your arrival.
+        </p>
+    </div>
+
+    <div class="hero-stat">
+        <strong id="heroTables">8</strong>
+        <span>Tables available today</span>
+    </div>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section id="view-book" class="view active">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">STEP 01</p>
+            <h2>Reserve Your Table</h2>
+            <p>Choose your date, party size and preferred time.</p>
+        </div>
+
+        <span class="pill">90-minute dining slots</span>
+    </div>
+
+    <div class="booking-layout">
+
+        <form id="bookingForm" class="panel form-panel">
+
+            <div class="field-grid">
+
+                <label>Your Name
+                    <input id="guestName" required placeholder="Enter your name">
+                </label>
+
+                <label>Phone Number
+                    <input id="guestPhone" required maxlength="10"
+                    inputmode="numeric" placeholder="10-digit mobile number">
+                </label>
+
+                <label>Dining Date
+                    <input id="bookingDate" type="date" required>
+                </label>
+
+                <label>Party Size
+
+                    <select id="partySize">
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                    </select>
+
+                </label>
+
+            </div>
+
+            <div class="subheading">
+                <h3>Available Time Slots</h3>
+            </div>
+
+            <div id="slots" class="slot-grid"></div>
+
+            <div class="subheading">
+                <h3>Choose Your Table</h3>
+            </div>
+
+            <div id="tableChoices" class="table-grid"></div>
+
+            <button class="primary-btn full" type="submit">
+                Continue to Menu →
+            </button>
+
+            <p class="tiny-note">
+                Reservations hold a table for 90 minutes.
+            </p>
+
+        </form>
+
+
+        <aside class="panel side-panel">
+
+            <div class="side-icon">♨</div>
+
+            <h3>Made Fresh For Your Arrival</h3>
+
+            <p>
+                Pre-order your meal and our kitchen
+                will prepare it for your arrival.
+            </p>
+
+            <div class="mini-row">
+                <span>⏱</span>
+                <div>
+                    <b>Smart Kitchen Timing</b>
+                    <small>Preparation planned around arrival.</small>
+                </div>
+            </div>
+
+            <div class="mini-row">
+                <span>✓</span>
+                <div>
+                    <b>No Double Bookings</b>
+                    <small>Demo checks overlapping reservations.</small>
+                </div>
+            </div>
+
+            <div class="mini-row">
+                <span>₹</span>
+                <div>
+                    <b>Clear Bill Preview</b>
+                    <small>See your order total.</small>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- MENU -->
+
+<section id="view-menu" class="view">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">STEP 02</p>
+            <h2>Explore Our Menu</h2>
+            <p>Choose your favourites.</p>
+        </div>
+
+        <span class="pill" id="menuBookingStatus">
+            No reservation selected
+        </span>
+    </div>
+
+
+    <div class="menu-layout">
+
+        <div>
+
+            <div class="filters">
+
+                <input id="menuSearch" placeholder="Search dishes...">
+
+                <div id="categoryFilters" class="chips"></div>
+
+            </div>
+
+            <div id="menuGrid" class="menu-grid"></div>
+
+        </div>
+
+
+        <aside class="panel cart-panel">
+
+            <div class="cart-title">
+                <h3>Your Order</h3>
+                <span id="cartCount" class="count">0</span>
+            </div>
+
+            <div id="cartItems" class="cart-items">
+                <p class="empty">Your cart is empty.</p>
+            </div>
+
+            <div class="bill">
+
+                <div>
+                    <span>Subtotal</span>
+                    <b id="subtotal">₹0.00</b>
+                </div>
+
+                <div>
+                    <span>GST (5%)</span>
+                    <b id="gst">₹0.00</b>
+                </div>
+
+                <div>
+                    <span>Service Charge (5%)</span>
+                    <b id="service">₹0.00</b>
+                </div>
+
+                <div class="bill-total">
+                    <span>Total</span>
+                    <strong id="total">₹0.00</strong>
+                </div>
+
+            </div>
+
+            <label class="note-label">
+                Kitchen Notes
+
+                <textarea id="orderNotes"
+                rows="3"
+                placeholder="Any special instructions?"></textarea>
+
+            </label>
+
+            <button id="confirmOrder" class="primary-btn full">
+                Confirm Pre-order
+            </button>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- RESERVATION -->
+
+<section id="view-tracker" class="view">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR VISIT</p>
+            <h2>My Reservation</h2>
+            <p>Your booking details and order status.</p>
+        </div>
+    </div>
+
+    <div id="reservationPass" class="panel pass-panel">
+        <p class="empty">No reservation found.</p>
+    </div>
+
+</section>
+
+
+<!-- KITCHEN -->
+
+<section id="view-kitchen" class="view">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">STAFF VIEW</p>
+            <h2>Kitchen Display System</h2>
+            <p>Manage incoming restaurant orders.</p>
+        </div>
+
+        <span class="pill">● Live Queue</span>
+    </div>
+
+    <div id="kitchenTickets" class="ticket-grid"></div>
+
+</section>
+
+
+<!-- ANALYTICS -->
+
+<section id="view-analytics" class="view">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">RESTAURANT INSIGHTS</p>
+            <h2>Table Turn Analytics</h2>
+            <p>Restaurant booking overview.</p>
+        </div>
+    </div>
+
+    <div id="analyticsCards" class="metric-grid"></div>
+
+    <div class="panel analytics-panel">
+        <h3>Reservation Activity</h3>
+        <div id="analyticsBars" class="bars"></div>
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    <span>✦ SpiceStack TableTurn</span>
+    <span>Smart Restaurant Management</span>
+</footer>
+
+
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
